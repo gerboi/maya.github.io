@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maya 💖</title>
+
+  <style>
+    :root{
+      --bg1:#0b1020;
+      --bg2:#1a0b2e;
+      --pink:#ff4fd8;
+      --purple:#7c4dff;
+      --card:#0f1633cc;
+    }
+
+    *{box-sizing:border-box; margin:0; padding:0; font-family:system-ui, -apple-system, Segoe UI, Roboto, Arial;}
+    body{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:
+        radial-gradient(1200px 800px at 20% 10%, #2a1b6a 0%, transparent 55%),
+        radial-gradient(900px 700px at 80% 30%, #b1007a 0%, transparent 55%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      overflow:hidden;
+      color:white;
+      padding:24px;
+    }
+
+    .card{
+      width:min(520px, 95vw);
+      background: var(--card);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:24px;
+      padding:28px;
+      box-shadow: 0 25px 80px rgba(0,0,0,.45);
+      backdrop-filter: blur(10px);
+      text-align:center;
+    }
+
+    h1{
+      font-size:2rem;
+      margin-bottom:10px;
+    }
+
+    p{
+      color:rgba(255,255,255,.85);
+      font-size:1.05rem;
+      line-height:1.5;
+      margin-bottom:20px;
+    }
+
+    .buttons{
+      display:flex;
+      gap:14px;
+      justify-content:center;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+
+    button{
+      border:none;
+      padding:14px 22px;
+      font-size:1.05rem;
+      border-radius:16px;
+      cursor:pointer;
+      transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+      user-select:none;
+    }
+
+    .yes{
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      color:white;
+      box-shadow: 0 12px 30px rgba(255,79,216,.25);
+      font-weight:700;
+    }
+    .yes:hover{ transform: translateY(-2px) scale(1.02); }
+
+    .no{
+      background: rgba(255,255,255,.08);
+      color: rgba(255,255,255,.92);
+      border:1px solid rgba(255,255,255,.18);
+    }
+    .no:hover{ transform: translateY(-2px); opacity:.95; }
+
+    .msg{
+      margin-top:18px;
+      font-size:1.1rem;
+      font-weight:700;
+      color:#ffffff;
+      text-shadow: 0 2px 10px rgba(0,0,0,.6);
+      min-height: 32px;
+    }
+
+    .final{
+      display:none;
+      margin-top:18px;
+      padding:14px 16px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+    }
+
+    .final h2{
+      font-size:1.5rem;
+      margin-bottom:6px;
+    }
+
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+      100% { transform: translateX(0); }
+    }
+    .shake {
+      animation: shake 0.25s ease;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h1>Maya 💖</h1>
+    <p>
+      I’ve been wanting to tell you something for a while…
+      <br><br>
+      Would you be my girlfriend? 🥺✨
+    </p>
+
+    <div class="buttons" id="btns">
+      <button class="yes" id="yesBtn">Yes 💗</button>
+      <button class="no" id="noBtn">No 😅</button>
+    </div>
+
+    <div class="msg" id="msg"></div>
+
+    <div class="final" id="finalBox">
+      <h2>LET’S GOOO 😭💖</h2>
+      <p>
+        You just made me the happiest person alive.
+        <br>
+        Go message me on TikTok 😌✨
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const msg = document.getElementById("msg");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const finalBox = document.getElementById("finalBox");
+    const btns = document.getElementById("btns");
+
+    // CHANGE THIS:
+    const tiktokUsername = "YOUR_USERNAME";
+
+    const noMessages = [
+      "Are you sure? 😳",
+      "Like… 100% sure? 🥺",
+      "Ok but you’re kinda perfect tho 😭",
+      "One more chance? 👀",
+      "I’ll buy you snacks… 😌🍫",
+      "Maya pleaseeee 😭💖"
+    ];
+
+    let noCount = 0;
+
+    noBtn.addEventListener("click", () => {
+      msg.textContent = noMessages[noCount % noMessages.length];
+      noCount++;
+
+      noBtn.classList.remove("shake");
+      void noBtn.offsetWidth;
+      noBtn.classList.add("shake");
+    });
+
+    yesBtn.addEventListener("click", () => {
+      msg.textContent = "";
+      finalBox.style.display = "block";
+      btns.style.display = "none";
+      confetti();
+
+      // open TikTok after a short delay
+      setTimeout(() => {
+        window.open(`https://www.tiktok.com/@gerboo.o`, "_blank");
+      }, 1200);
+    });
+
+    function confetti(){
+      for(let i=0;i<80;i++){
+        const c = document.createElement("div");
+        c.style.position="fixed";
+        c.style.left = Math.random()*100 + "vw";
+        c.style.top = "-10px";
+        c.style.width="8px";
+        c.style.height="12px";
+        c.style.borderRadius="3px";
+        c.style.background = `hsl(${Math.random()*360}, 90%, 60%)`;
+        c.style.opacity=".9";
+        c.style.zIndex="9999";
+        c.style.transform = `rotate(${Math.random()*360}deg)`;
+        document.body.appendChild(c);
+
+        const duration = 1200 + Math.random()*1200;
+        const xMove = (Math.random()*2-1)*140;
+
+        c.animate([
+          { transform: c.style.transform, top:"-10px" },
+          { transform: `translateX(${xMove}px) rotate(${Math.random()*720}deg)`, top:"110vh" }
+        ], { duration, easing:"ease-out" });
+
+        setTimeout(()=>c.remove(), duration);
+      }
+    }
+  </script>
+</body>
+</html>
